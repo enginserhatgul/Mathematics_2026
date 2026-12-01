@@ -1,23 +1,45 @@
 ## Question
 
-For $A=(1,0,2)$, $B=(2,1,0)$, and $C=(0,3,1)$, construct two in-plane vectors, find a vector perpendicular to both, and check it with dot products.
+Given $A=(1,0,2)$, $B=(2,1,0)$, and $C=(0,3,1)$. Construct two vectors lying in the plane, find a vector perpendicular to both, and check the perpendicularity using dot products.
 
 ## Solution
 
-Two vectors in the plane are
+### 1. Two Vectors Lying in the Plane
 
-$$\overrightarrow{AB}=(1,1,-2),\qquad \overrightarrow{AC}=(-1,3,-1).$$
+Using $A=(1,0,2)$ as the common initial point, form $\overrightarrow{AB}$ and $\overrightarrow{AC}$:
 
-Their cross product is
+$$
+\begin{aligned}
+\overrightarrow{AB} &= B - A = (2-1,\,1-0,\,0-2) = (1,\,1,\,-2), \\
+\overrightarrow{AC} &= C - A = (0-1,\,3-0,\,1-2) = (-1,\,3,\,-1).
+\end{aligned}
+$$
 
-$$\overrightarrow{AB}\times\overrightarrow{AC}=(5,3,4).$$
+Since $\overrightarrow{AB}$ and $\overrightarrow{AC}$ are not scalar multiples of one another, they span the plane through $A,B,C$.
 
-Thus $n=(5,3,4)$ is a normal vector to the plane through the three points.
+### 2. Vector Perpendicular to Both (Normal Vector)
 
-The requested dot-product checks are
+Compute the cross product $n = \overrightarrow{AB}\times\overrightarrow{AC}$:
 
-$$n\cdot\overrightarrow{AB}=5+3-8=0,$$
+$$
+\begin{aligned}
+n &= (1\cdot(-1) - (-2)\cdot 3,\; (-2)\cdot(-1) - 1\cdot(-1),\; 1\cdot 3 - 1\cdot(-1)) \\
+  &= (-1 + 6,\; 2 + 1,\; 3 + 1) \\
+  &= (5,\,3,\,4).
+\end{aligned}
+$$
 
-$$n\cdot\overrightarrow{AC}=-5+9-4=0.$$
+Thus $n=(5,3,4)$ is a normal vector to the plane determined by $A$, $B$, and $C$.
 
-Both in-plane directions are perpendicular to $n$, which verifies that $n$ is a normal vector.
+### 3. Verification Using Dot Products
+
+Check orthogonality against both spanning vectors:
+
+$$
+\begin{aligned}
+n\cdot\overrightarrow{AB} &= 5\cdot 1 + 3\cdot 1 + 4\cdot(-2) = 5 + 3 - 8 = 0, \\
+n\cdot\overrightarrow{AC} &= 5\cdot(-1) + 3\cdot 3 + 4\cdot(-1) = -5 + 9 - 4 = 0.
+\end{aligned}
+$$
+
+Both dot products vanish, confirming that $n=(5,3,4)$ is perpendicular to both $\overrightarrow{AB}$ and $\overrightarrow{AC}$, and hence orthogonal to every vector lying in the plane.

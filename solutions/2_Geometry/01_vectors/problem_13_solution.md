@@ -1,19 +1,59 @@
 ## Question
 
-For $A=(0,0,0)$, $B=(1,2,0)$, $C=(0,1,1)$, and $D=(2,5,1)$, use a cross product and scalar triple-product check to decide whether the four points are coplanar.
+Given
+
+$$
+A=(0,0,0),\qquad B=(1,2,0),\qquad C=(0,1,1),\qquad D=(2,5,1).
+$$
+
+1. Construct $\overrightarrow{AB}$ and $\overrightarrow{AC}$.
+2. Find $n=\overrightarrow{AB}\times\overrightarrow{AC}$.
+3. Construct $\overrightarrow{AD}$ and check whether $\overrightarrow{AD}\cdot n=0$.
+4. Based on this, decide whether $D$ lies in the plane determined by $A,B,C$, and justify the criterion.
 
 ## Solution
 
-The in-plane candidates are
+### 1. Construction of $\overrightarrow{AB}$ and $\overrightarrow{AC}$
 
-$$\overrightarrow{AB}=(1,2,0),\qquad \overrightarrow{AC}=(0,1,1).$$
+Since $A=(0,0,0)$, subtracting $A$ gives:
 
-Their cross product is
+$$
+\begin{aligned}
+\overrightarrow{AB} &= B - A = (1,\,2,\,0), \\
+\overrightarrow{AC} &= C - A = (0,\,1,\,1).
+\end{aligned}
+$$
 
-$$n=\overrightarrow{AB}\times\overrightarrow{AC}=(2,-1,1).$$
+### 2. Normal Vector $n = \overrightarrow{AB}\times\overrightarrow{AC}$
 
-Also $\overrightarrow{AD}=(2,5,1)$. I compute
+Compute the cross product:
 
-$$\overrightarrow{AD}\cdot n=2\cdot2+5(-1)+1\cdot1=4-5+1=0.$$
+$$
+\begin{aligned}
+n = \overrightarrow{AB}\times\overrightarrow{AC}
+&= (2\cdot 1 - 0\cdot 1,\; 0\cdot 0 - 1\cdot 1,\; 1\cdot 1 - 2\cdot 0) \\
+&= (2,\,-1,\,1).
+\end{aligned}
+$$
 
-Since this value is zero, $\overrightarrow{AD}$ is perpendicular to the normal, so $D$ lies in the plane through $A,B,C$. The criterion is that a displacement within the plane must have zero dot product with its normal.
+Since $n\neq (0,0,0)$, the points $A,B,C$ are non-collinear and uniquely determine a plane with normal vector $n=(2,-1,1)$.
+
+### 3. Construction of $\overrightarrow{AD}$ and Scalar Triple-Product Check
+
+Construct $\overrightarrow{AD}$:
+
+$$
+\overrightarrow{AD} = D - A = (2,\,5,\,1).
+$$
+
+Compute the dot product $\overrightarrow{AD}\cdot n$:
+
+$$
+\overrightarrow{AD}\cdot n = 2\cdot 2 + 5\cdot(-1) + 1\cdot 1 = 4 - 5 + 1 = 0.
+$$
+
+### 4. Conclusion and Geometric Justification
+
+Because $\overrightarrow{AD}\cdot n = 0$, the point $D$ **lies in the plane** determined by $A$, $B$, and $C$ (all four points are coplanar).
+
+**Justification of the criterion:** The plane through $A,B,C$ consists of all points $X$ in $\mathbb{R}^3$ whose displacement vector $\overrightarrow{AX}$ from $A$ is orthogonal to the normal vector $n$, i.e., $\overrightarrow{AX}\cdot n = 0$. Equivalently, the scalar triple product $\overrightarrow{AD}\cdot(\overrightarrow{AB}\times\overrightarrow{AC})$ equals the signed volume of the parallelepiped spanned by $\overrightarrow{AB}$, $\overrightarrow{AC}$, and $\overrightarrow{AD}$; this volume is $0$ if and only if the three vectors lie in the same plane.
